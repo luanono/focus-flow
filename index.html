@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Flow 🌱</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Focus Flow</h1>
+      <p class="subtitle">Foque. Sua plantinha agradece.</p>
+    </header>
+
+    <div class="garden" id="garden">
+      <svg id="plant-svg" viewBox="0 0 200 260" width="220" height="286">
+        <!-- pot -->
+        <path d="M60 220 L140 220 L130 260 L70 260 Z" fill="#b5651d"/>
+        <rect x="55" y="210" width="90" height="14" rx="4" fill="#8a4a14"/>
+        <!-- soil -->
+        <ellipse cx="100" cy="212" rx="42" ry="8" fill="#5b3a22"/>
+
+        <!-- stem grows via stroke-dashoffset -->
+        <path id="stem" d="M100 212 C 98 180, 102 140, 100 90"
+              fill="none" stroke="#3f7d3f" stroke-width="6" stroke-linecap="round"
+              pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+
+        <!-- leaves and flower appear at growth milestones -->
+        <g id="leaf1" class="growth-part" opacity="0">
+          <path d="M100 170 C 70 160, 55 175, 60 195 C 85 195, 100 185, 100 170 Z" fill="#4c9a4c"/>
+        </g>
+        <g id="leaf2" class="growth-part" opacity="0">
+          <path d="M100 150 C 130 140, 145 155, 140 175 C 115 175, 100 165, 100 150 Z" fill="#4c9a4c"/>
+        </g>
+        <g id="leaf3" class="growth-part" opacity="0">
+          <path d="M100 120 C 70 112, 58 125, 62 143 C 85 143, 100 133, 100 120 Z" fill="#5cb35c"/>
+        </g>
+        <g id="leaf4" class="growth-part" opacity="0">
+          <path d="M100 100 C 130 92, 143 105, 138 123 C 115 123, 100 113, 100 100 Z" fill="#5cb35c"/>
+        </g>
+        <g id="flower" class="growth-part" opacity="0">
+          <circle cx="100" cy="88" r="8" fill="#ffd166"/>
+          <circle cx="86" cy="90" r="9" fill="#ff6f91"/>
+          <circle cx="114" cy="90" r="9" fill="#ff6f91"/>
+          <circle cx="100" cy="76" r="9" fill="#ff6f91"/>
+          <circle cx="100" cy="102" r="9" fill="#ff6f91"/>
+          <circle cx="100" cy="88" r="6" fill="#ffb703"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="timer-card">
+      <div class="mode-tabs">
+        <button class="tab active" data-mode="focus">Foco 25min</button>
+        <button class="tab" data-mode="short">Pausa curta</button>
+        <button class="tab" data-mode="long">Pausa longa</button>
+      </div>
+
+      <div class="time-display" id="time-display">25:00</div>
+
+      <div class="controls">
+        <button id="start-btn" class="btn primary">Iniciar</button>
+        <button id="pause-btn" class="btn" disabled>Pausar</button>
+        <button id="reset-btn" class="btn">Reiniciar</button>
+      </div>
+
+      <div class="stats">
+        <span>🌼 Sessões completas: <strong id="session-count">0</strong></span>
+        <button id="new-plant-btn" class="link-btn">🌱 Nova plantinha</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
